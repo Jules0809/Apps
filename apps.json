@@ -1,0 +1,25 @@
+[
+  {
+    "id": "airsnap",
+    "name": "AirSnap",
+    "tagline": "Prends un paquet en photo, obtiens tes réglages Air Fryer instantanément.",
+    "version": "1.0.0",
+    "date": "Déc. 2026",
+    "platform": "Android",
+    "accent": "#FF6B2C",
+    "icon": "icons/airsnap.jpeg",
+    "apkUrl": "https://github.com/Jules0809/Apps/releases/download/airsnap-v1.0.0/AirSnap.apk",
+    "badges": ["Android", "Gratuit", "Sans pub"],
+    "features": [
+      "Analyse photo instantanée (température, durée et conseils)",
+      "Chat avec Louise pour adapter la quantité ou un produit non reconnu",
+      "Minuteur persistant avec pilule flottante et notification en direct"
+    ],
+    "note": {
+      "title": "Configuration au premier lancement (gratuit)",
+      "text": "AirSnap fonctionne directement avec ta propre clé API Gemini gratuite (aucun serveur, aucune facturation).",
+      "linkLabel": "Créer une clé sur Google AI Studio",
+      "linkUrl": "https://aistudio.google.com/app/apikey"
+    }
+  }
+]
