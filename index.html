@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps par Jules</title>
+  <meta name="description" content="Téléchargez les applications Android développées par Jules (AirSnap et plus)." />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #15151a;
+      --surface-2: #1c1c23;
+      --border: #272731;
+      --text: #f4f4f6;
+      --muted: #9a9aa6;
+      --accent: #ff6b2c;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, rgba(255, 107, 44, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    header {
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 540px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      --card-accent: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--card-accent) 45%, var(--border));
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .app-icon-fallback {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--card-accent) 18%, var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--card-accent) 40%, transparent);
+      color: var(--card-accent);
+      font-weight: 800;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .app-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .version-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--card-accent) 16%, transparent);
+      color: var(--card-accent);
+      border: 1px solid color-mix(in srgb, var(--card-accent) 30%, transparent);
+    }
+
+    .app-tagline {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .features li {
+      font-size: 0.9rem;
+      color: #d7d7df;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .features li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--card-accent);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .note-box {
+      background: color-mix(in srgb, var(--card-accent) 8%, var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--card-accent) 25%, var(--border));
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+
+    .note-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .note-text {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .note-link {
+      color: var(--card-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .note-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--card-accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 13px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      flex: 1;
+      min-width: 210px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-download:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .meta-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .guide summary {
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .guide summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .guide[open] summary::after {
+      content: "−";
+    }
+
+    .guide-steps {
+      margin-top: 16px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .guide-steps strong {
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (min-width: 720px) {
+      .card-actions {
+        flex-wrap: nowrap;
+      }
+      .btn-download {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span id="app-count">Applications Android</span>
+      </div>
+      <h1>Apps par Jules</h1>
+      <p class="subtitle">
+        Téléchargement direct des dernières versions APK officielles. Gratuites, sans publicité et installables en un clic.
+      </p>
+    </header>
+
+    <section id="apps-list" class="apps-grid" aria-live="polite">
+      <div class="empty-state">Chargement des applications…</div>
+    </section>
+
+    <details class="guide" open>
+      <summary>Comment installer un fichier APK sur Android ?</summary>
+      <ol class="guide-steps">
+        <li>Appuyez sur <strong>Télécharger l'APK</strong> puis ouvrez le fichier une fois le téléchargement terminé.</li>
+        <li>Si Android le demande, activez <strong>Autoriser depuis cette source</strong> (pour Chrome ou votre navigateur) puis revenez en arrière.</li>
+        <li>Si <strong>Google Play Protect</strong> affiche un avertissement « Application non reconnue », appuyez sur <strong>Plus de détails</strong> puis <strong>Installer quand même</strong>.</li>
+      </ol>
+    </details>
+
+    <footer>
+      Hébergé via GitHub Pages · Fichiers APK distribués par Jules0809
+    </footer>
+  </main>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initials(name) {
+      return (name || "AP")
+        .split(/\s+/)
+        .map(w => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+    }
+
+    async function loadApps() {
+      const container = document.getElementById("apps-list");
+      const countEl = document.getElementById("app-count");
+
+      try {
+        const res = await fetch("./apps.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Impossible de lire apps.json");
+        const apps = await res.json();
+
+        if (!Array.isArray(apps) || apps.length === 0) {
+          container.innerHTML = '<div class="empty-state">Aucune application disponible pour le moment.</div>';
+          return;
+        }
+
+        countEl.textContent = apps.length > 1
+          ? `${apps.length} applications disponibles`
+          : "1 application disponible";
+
+        container.innerHTML = apps.map(app => {
+          const accent = /^#[0-9a-fA-F]{3,8}$/.test(app.accent || "") ? app.accent : "#ff6b2c";
+          const safeName = escapeHtml(app.name);
+          const safeVersion = escapeHtml(app.version);
+          const safeTagline = escapeHtml(app.tagline);
+          const safeDate = escapeHtml(app.date || "");
+          const safeUrl = escapeHtml(app.apkUrl);
+          const safeIcon = escapeHtml(app.icon || "");
+
+          const badgesHtml = Array.isArray(app.badges) && app.badges.length
+            ? `<div class="badges">${app.badges.map(b => `<span class="badge">${escapeHtml(b)}</span>`).join("")}</div>`
+            : "";
+
+          const featuresHtml = Array.isArray(app.features) && app.features.length
+            ? `<ul class="features">${app.features.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ul>`
+            : "";
+
+          const noteHtml = app.note
+            ? `<div class="note-box">
+                <div class="note-title">${escapeHtml(app.note.title)}</div>
+                <div class="note-text">${escapeHtml(app.note.text)}</div>
+                ${app.note.linkUrl ? `<a class="note-link" href="${escapeHtml(app.note.linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(app.note.linkLabel || "En savoir plus")} →</a>` : ""}
+              </div>`
+            : "";
+
+          const iconHtml = safeIcon
+            ? `<img class="app-icon" src="${safeIcon}" alt="Logo ${safeName}" onerror="this.outerHTML='<div class=\\'app-icon-fallback\\'>${escapeHtml(initials(app.name))}</div>'" />`
+            : `<div class="app-icon-fallback">${escapeHtml(initials(app.name))}</div>`;
+
+          return `
+            <article class="card" style="--card-accent: ${accent}">
+              <div class="card-header">
+                ${iconHtml}
+                <div>
+                  <div class="app-title-row">
+                    <h2 class="app-name">${safeName}</h2>
+                    <span class="version-pill">v${safeVersion}</span>
+                  </div>
+                  <p class="app-tagline">${safeTagline}</p>
+                </div>
+              </div>
+              ${badgesHtml}
+              ${featuresHtml}
+              ${noteHtml}
+              <div class="card-actions">
+                <a class="btn-download" href="${safeUrl}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  Télécharger ${safeName} (.apk)
+                </a>
+                ${safeDate ? `<span class="meta-date">Mis à jour : ${safeDate}</span>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+      } catch (err) {
+        container.innerHTML = '<div class="empty-state">Erreur lors du chargement du catalogue. Réessayez dans un instant.</div>';
+      }
+    }
+
+    loadApps();
+  </script>
+</body>
+</html>
